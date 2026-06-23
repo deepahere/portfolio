@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deepalakshmi M | Data Science & Developer Portfolio</title>
+  <meta name="description" content="Portfolio of Deepalakshmi M – Data Science enthusiast, Python developer, and aspiring ML engineer from Tirupur, Tamil Nadu." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;900&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════ CURSOR ═══════════════════════════════ -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+  <div id="cursor-trail-container"></div>
+
+  <!-- ═══════════════════════════════ CANVAS BACKGROUND ═══════════════════ -->
+  <canvas id="starfield"></canvas>
+
+  <!-- ═══════════════════════════════ NOISE OVERLAY ═══════════════════════ -->
+  <div class="noise-overlay"></div>
+
+  <!-- ═══════════════════════════════ LOADING SCREEN ══════════════════════ -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-rings">
+        <span></span><span></span><span></span>
+      </div>
+      <p class="loader-name">DEEPALAKSHMI M</p>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════ NAV ══════════════════════════════════ -->
+  <nav id="navbar">
+    <div class="nav-logo" id="nav-logo" title="Deepalakshmi M">
+      <svg width="42" height="42" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="cyber-cat-svg">
+        <!-- ears -->
+        <polygon points="18,38 10,10 34,28" fill="#f5c842" opacity="0.9"/>
+        <polygon points="82,38 90,10 66,28" fill="#f5c842" opacity="0.9"/>
+        <polygon points="20,36 14,16 32,28" fill="#7c3aed" opacity="0.7"/>
+        <polygon points="80,36 86,16 68,28" fill="#7c3aed" opacity="0.7"/>
+        <!-- head -->
+        <ellipse cx="50" cy="58" rx="34" ry="30" fill="#0a0f1e" stroke="#f5c842" stroke-width="2"/>
+        <!-- cyber circuit lines -->
+        <line x1="16" y1="58" x2="26" y2="58" stroke="#06b6d4" stroke-width="1.2" opacity="0.8"/>
+        <line x1="74" y1="58" x2="84" y2="58" stroke="#06b6d4" stroke-width="1.2" opacity="0.8"/>
+        <line x1="26" y1="58" x2="26" y2="50" stroke="#06b6d4" stroke-width="1" opacity="0.6"/>
+        <line x1="74" y1="58" x2="74" y2="50" stroke="#06b6d4" stroke-width="1" opacity="0.6"/>
+        <!-- eyes -->
+        <ellipse cx="37" cy="54" rx="7" ry="8" fill="#06b6d4" opacity="0.95"/>
+        <ellipse cx="63" cy="54" rx="7" ry="8" fill="#06b6d4" opacity="0.95"/>
+        <ellipse cx="37" cy="54" rx="3" ry="6" fill="#030712"/>
+        <ellipse cx="63" cy="54" rx="3" ry="6" fill="#030712"/>
+        <circle cx="39" cy="51" r="1.5" fill="#fff" opacity="0.7"/>
+        <circle cx="65" cy="51" r="1.5" fill="#fff" opacity="0.7"/>
+        <!-- nose -->
+        <polygon points="50,64 47,68 53,68" fill="#f5c842"/>
+        <!-- whiskers -->
+        <line x1="16" y1="66" x2="42" y2="68" stroke="#94a3b8" stroke-width="1" opacity="0.6"/>
+        <line x1="16" y1="70" x2="42" y2="70" stroke="#94a3b8" stroke-width="1" opacity="0.4"/>
+        <line x1="84" y1="66" x2="58" y2="68" stroke="#94a3b8" stroke-width="1" opacity="0.6"/>
+        <line x1="84" y1="70" x2="58" y2="70" stroke="#94a3b8" stroke-width="1" opacity="0.4"/>
+        <!-- mouth -->
+        <path d="M47,68 Q50,74 53,68" stroke="#94a3b8" stroke-width="1.2" fill="none"/>
+        <!-- forehead cyber mark -->
+        <path d="M44,42 L50,36 L56,42" stroke="#f5c842" stroke-width="1.5" fill="none" opacity="0.8"/>
+        <circle cx="50" cy="36" r="2" fill="#f5c842" opacity="0.9"/>
+      </svg>
+    </div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#hero" class="nav-link" data-section="hero">Home</a></li>
+      <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+      <li><a href="#experience" class="nav-link" data-section="experience">Experience</a></li>
+      <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+      <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+      <li><a href="#certifications" class="nav-link" data-section="certifications">Certs</a></li>
+      <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-progress-bar"></div>
+  </nav>
+
+  <!-- ═══════════════════════════════ HERO ══════════════════════════════════ -->
+  <section id="hero" class="section hero-section">
+    <!-- Parallax layers -->
+    <div class="parallax-layer layer-deep" data-speed="0.1">
+      <div class="deep-glow glow-1"></div>
+      <div class="deep-glow glow-2"></div>
+      <div class="deep-glow glow-3"></div>
+    </div>
+    <div class="parallax-layer layer-mid" data-speed="0.25">
+      <div class="floating-orb orb-a"></div>
+      <div class="floating-orb orb-b"></div>
+    </div>
+    <div class="parallax-layer layer-near" data-speed="0.4">
+      <div class="grid-lines"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-photo-wrap">
+        <div class="photo-rings">
+          <div class="photo-ring r1"></div>
+          <div class="photo-ring r2"></div>
+          <div class="photo-ring r3"></div>
+        </div>
+        <div class="photo-glow"></div>
+        <img src="deepa.jpg" alt="Deepalakshmi M" class="hero-photo" id="hero-photo" />
+        <div class="photo-scanline"></div>
+      </div>
+      <div class="hero-text">
+        <div class="hero-tag">✦ Data Science &amp; Developer</div>
+        <h1 class="hero-name">
+          <span class="name-line" data-text="DEEPALAKSHMI">DEEPALAKSHMI</span>
+        </h1>
+        <p class="hero-tagline">Turning Data into Decisions &nbsp;·&nbsp; Code into Experiences</p>
+        <div class="hero-badges">
+          <span class="badge"><i class="icon-loc">📍</i>Tirupur, Tamil Nadu</span>
+          <span class="badge"><i class="icon-edu">🎓</i>B.E CSE @ SNS College</span>
+          <span class="badge"><i class="icon-cgpa">⭐</i>CGPA 8.7</span>
+        </div>
+        <div class="hero-cta">
+          <a href="#projects" class="btn-primary" id="btn-view-work">View My Work</a>
+          <a href="#contact" class="btn-outline" id="btn-contact">Let's Connect</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <span>Scroll to Explore</span>
+      <div class="scroll-line"><div class="scroll-dot"></div></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ ABOUT ════════════════════════════════ -->
+  <section id="about" class="section about-section reveal-section">
+    <div class="section-bg-layer"></div>
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">01 &mdash; ABOUT</span>
+        <h2 class="section-title">Who Am I?</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-card glass-card reveal-item">
+          <div class="about-icon">🚀</div>
+          <h3>Passionate Learner</h3>
+          <p>Eager to apply programming and data science skills in real-world projects. Constantly exploring new technologies and frameworks.</p>
+        </div>
+        <div class="about-card glass-card reveal-item" style="--delay:0.15s">
+          <div class="about-icon">🤝</div>
+          <h3>Team Player</h3>
+          <p>Thrives in collaborative environments. Strong communication and adaptability make me an asset in any team setting.</p>
+        </div>
+        <div class="about-card glass-card reveal-item" style="--delay:0.3s">
+          <div class="about-icon">🧠</div>
+          <h3>Problem Solver</h3>
+          <p>Passionate about solving real-time problems using data-driven insights, machine learning models, and creative thinking.</p>
+        </div>
+      </div>
+
+      <div class="education-timeline reveal-item" style="--delay:0.1s">
+        <h3 class="sub-title">Education</h3>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content glass-card">
+              <span class="tl-year">2023 – 2027</span>
+              <h4>B.E Computer Science &amp; Engineering</h4>
+              <p>SNS College of Technology, Coimbatore</p>
+              <div class="cgpa-badge">CGPA: 8.7</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content glass-card">
+              <span class="tl-year">12th</span>
+              <h4>Higher Secondary</h4>
+              <p>Literacy Mission Matriculation Higher Secondary School, Coimbatore</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content glass-card">
+              <span class="tl-year">10th</span>
+              <h4>Secondary School</h4>
+              <p>Literacy Mission Matriculation Higher Secondary School, Coimbatore</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ EXPERIENCE ════════════════════════════ -->
+  <section id="experience" class="section experience-section reveal-section">
+    <div class="section-bg-layer exp-bg"></div>
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">02 &mdash; EXPERIENCE</span>
+        <h2 class="section-title">My Journey</h2>
+      </div>
+      <div class="exp-cards">
+
+        <div class="exp-card glass-card reveal-item">
+          <div class="exp-card-header">
+            <div class="exp-number">01</div>
+            <div class="exp-duration">Jan 2026 · 30 Days</div>
+          </div>
+          <div class="exp-tag">Data Science with Python Intern</div>
+          <h3>Scorpelo Technology</h3>
+          <p class="exp-location">📍 Coimbatore</p>
+          <ul class="exp-bullets">
+            <li>Worked on data analysis and basic machine learning models</li>
+            <li>Gained hands-on experience in Python and data processing</li>
+          </ul>
+          <div class="exp-skills">
+            <span>Python</span><span>ML</span><span>Data Analysis</span>
+          </div>
+        </div>
+
+        <div class="exp-card glass-card reveal-item" style="--delay:0.15s">
+          <div class="exp-card-header">
+            <div class="exp-number">02</div>
+            <div class="exp-duration">Dec 2025 · 30 Days</div>
+          </div>
+          <div class="exp-tag">Data Science &amp; ML Intern</div>
+          <h3>Tiros Technology</h3>
+          <p class="exp-location">📍 Chennai</p>
+          <ul class="exp-bullets">
+            <li>Learned machine learning concepts and implemented simple models</li>
+            <li>Worked with real-world datasets for analysis</li>
+          </ul>
+          <div class="exp-skills">
+            <span>ML Models</span><span>Datasets</span><span>Python</span>
+          </div>
+        </div>
+
+        <div class="exp-card glass-card reveal-item" style="--delay:0.3s">
+          <div class="exp-card-header">
+            <div class="exp-number">03</div>
+            <div class="exp-duration">Jun 2025 · 15 Days</div>
+          </div>
+          <div class="exp-tag">Data Analyzer</div>
+          <h3>Genuine IT Solution</h3>
+          <p class="exp-location">📍 Coimbatore</p>
+          <ul class="exp-bullets">
+            <li>Learned data collection, cleaning, and visualization</li>
+            <li>Derived insights to support decision-making</li>
+          </ul>
+          <div class="exp-skills">
+            <span>Data Cleaning</span><span>Visualization</span><span>Insights</span>
+          </div>
+        </div>
+
+        <div class="exp-card glass-card reveal-item" style="--delay:0.45s">
+          <div class="exp-card-header">
+            <div class="exp-number">04</div>
+            <div class="exp-duration">Aug 2024 · 14 Days</div>
+          </div>
+          <div class="exp-tag">Full Stack Developer</div>
+          <h3>Gateway Solution</h3>
+          <p class="exp-location">📍 Coimbatore</p>
+          <ul class="exp-bullets">
+            <li>Gained hands-on experience in building web applications</li>
+            <li>Worked with both front-end and back-end technologies</li>
+            <li>Understood the complete software development lifecycle</li>
+          </ul>
+          <div class="exp-skills">
+            <span>Frontend</span><span>Backend</span><span>SDLC</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ PROJECTS ════════════════════════════ -->
+  <section id="projects" class="section projects-section reveal-section">
+    <div class="section-bg-layer proj-bg"></div>
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">03 &mdash; PROJECTS</span>
+        <h2 class="section-title">What I've Built</h2>
+      </div>
+      <div class="projects-grid">
+
+        <div class="project-card glass-card reveal-item" id="proj-snaporder">
+          <div class="project-num">01</div>
+          <div class="project-icon">🛒</div>
+          <h3>SnapOrder</h3>
+          <p>Developed an order management application with a user-friendly design, streamlining the ordering process efficiently.</p>
+          <div class="project-tags"><span>App Dev</span><span>UI/UX</span><span>Management</span></div>
+          <div class="project-line"></div>
+        </div>
+
+        <div class="project-card glass-card reveal-item" style="--delay:0.12s" id="proj-renfur">
+          <div class="project-num">02</div>
+          <div class="project-icon">🛋️</div>
+          <h3>Renfur</h3>
+          <p>Designed a furniture rental app focused on customer convenience, enabling easy browsing and rental booking experiences.</p>
+          <div class="project-tags"><span>App Design</span><span>Rental</span><span>Customer UX</span></div>
+          <div class="project-line"></div>
+        </div>
+
+        <div class="project-card glass-card reveal-item" style="--delay:0.24s" id="proj-savings">
+          <div class="project-num">03</div>
+          <div class="project-icon">💰</div>
+          <h3>Personal Savings Tracker</h3>
+          <p>Built a comprehensive tool to track income, expenses, and savings, helping users visualize their financial health.</p>
+          <div class="project-tags"><span>Finance</span><span>Python</span><span>Data</span></div>
+          <div class="project-line"></div>
+        </div>
+
+        <div class="project-card glass-card reveal-item" style="--delay:0.36s" id="proj-lostandfound">
+          <div class="project-num">04</div>
+          <div class="project-icon">🔍</div>
+          <h3>Lost &amp; Found Portal</h3>
+          <p>Developed a web-based portal enabling students to report and search for lost items within the college campus seamlessly.</p>
+          <div class="project-tags"><span>Web Dev</span><span>Portal</span><span>Full Stack</span></div>
+          <div class="project-line"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ SKILLS ════════════════════════════════ -->
+  <section id="skills" class="section skills-section reveal-section">
+    <div class="section-bg-layer skills-bg"></div>
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">04 &mdash; SKILLS</span>
+        <h2 class="section-title">My Arsenal</h2>
+      </div>
+      <div class="skills-layout">
+        <div class="skills-col">
+          <h3 class="skills-col-title">Technical Skills</h3>
+          <div class="skill-item reveal-item">
+            <div class="skill-info"><span>Python</span><span>90%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+          </div>
+          <div class="skill-item reveal-item" style="--delay:0.1s">
+            <div class="skill-info"><span>Java</span><span>75%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="75"></div></div>
+          </div>
+          <div class="skill-item reveal-item" style="--delay:0.2s">
+            <div class="skill-info"><span>Data Structures</span><span>80%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+          </div>
+          <div class="skill-item reveal-item" style="--delay:0.3s">
+            <div class="skill-info"><span>Machine Learning</span><span>70%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="70"></div></div>
+          </div>
+          <div class="skill-item reveal-item" style="--delay:0.4s">
+            <div class="skill-info"><span>Data Science</span><span>75%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="75"></div></div>
+          </div>
+        </div>
+
+        <div class="skills-col">
+          <h3 class="skills-col-title">Soft Skills</h3>
+          <div class="soft-skills-grid">
+            <div class="soft-skill reveal-item">
+              <div class="soft-icon">🧩</div>
+              <span>Problem Solving</span>
+            </div>
+            <div class="soft-skill reveal-item" style="--delay:0.1s">
+              <div class="soft-icon">🤝</div>
+              <span>Teamwork</span>
+            </div>
+            <div class="soft-skill reveal-item" style="--delay:0.2s">
+              <div class="soft-icon">⚡</div>
+              <span>Adaptability</span>
+            </div>
+            <div class="soft-skill reveal-item" style="--delay:0.3s">
+              <div class="soft-icon">⏱️</div>
+              <span>Time Management</span>
+            </div>
+          </div>
+          <h3 class="skills-col-title" style="margin-top:2rem">Languages</h3>
+          <div class="lang-chips">
+            <span class="lang-chip">🌐 English</span>
+            <span class="lang-chip">🌿 Tamil</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ CERTIFICATIONS ════════════════════════ -->
+  <section id="certifications" class="section cert-section reveal-section">
+    <div class="section-bg-layer cert-bg"></div>
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">05 &mdash; CERTIFICATIONS</span>
+        <h2 class="section-title">Credentials</h2>
+      </div>
+      <div class="cert-grid">
+
+        <div class="cert-card glass-card reveal-item" id="cert-azure">
+          <div class="cert-ribbon"></div>
+          <div class="cert-badge">🏆</div>
+          <h4>Azure AI Fundamentals</h4>
+          <p>Microsoft</p>
+        </div>
+
+        <div class="cert-card glass-card reveal-item" style="--delay:0.1s" id="cert-hci">
+          <div class="cert-ribbon"></div>
+          <div class="cert-badge">🎓</div>
+          <h4>Human Computer Interaction</h4>
+          <p>NPTEL</p>
+        </div>
+
+        <div class="cert-card glass-card reveal-item" style="--delay:0.2s" id="cert-python">
+          <div class="cert-ribbon"></div>
+          <div class="cert-badge">🐍</div>
+          <h4>Basics of Python</h4>
+          <p>Infosys</p>
+        </div>
+
+        <div class="cert-card glass-card reveal-item" style="--delay:0.3s" id="cert-java">
+          <div class="cert-ribbon"></div>
+          <div class="cert-badge">☕</div>
+          <h4>Programming in Java</h4>
+          <p>NPTEL</p>
+        </div>
+
+        <div class="cert-card glass-card reveal-item" style="--delay:0.4s" id="cert-social">
+          <div class="cert-ribbon"></div>
+          <div class="cert-badge">🌐</div>
+          <h4>Social Networking</h4>
+          <p>NPTEL</p>
+        </div>
+
+        <div class="cert-card glass-card reveal-item" style="--delay:0.5s" id="cert-genai">
+          <div class="cert-ribbon"></div>
+          <div class="cert-badge">🤖</div>
+          <h4>GenAI Powered Data Analytics</h4>
+          <p>TATA</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ CONTACT ═══════════════════════════════ -->
+  <section id="contact" class="section contact-section reveal-section">
+    <div class="section-bg-layer contact-bg"></div>
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">06 &mdash; CONTACT</span>
+        <h2 class="section-title">Let's Connect</h2>
+        <p class="section-sub">Open to internships, collaborations, and exciting opportunities!</p>
+      </div>
+
+      <div class="contact-layout">
+        <div class="contact-info reveal-item">
+          <a href="tel:8220838805" class="contact-link glass-card" id="contact-phone">
+            <div class="contact-icon">📞</div>
+            <div>
+              <span class="contact-type">Phone</span>
+              <span class="contact-val">+91 8220838805</span>
+            </div>
+          </a>
+          <a href="mailto:deepamuthu467@gmail.com" class="contact-link glass-card" id="contact-email">
+            <div class="contact-icon">📧</div>
+            <div>
+              <span class="contact-type">Email</span>
+              <span class="contact-val">deepamuthu467@gmail.com</span>
+            </div>
+          </a>
+          <a href="https://www.linkedin.com/in/deepalakshmim" target="_blank" class="contact-link glass-card" id="contact-linkedin">
+            <div class="contact-icon">💼</div>
+            <div>
+              <span class="contact-type">LinkedIn</span>
+              <span class="contact-val">deepalakshmim</span>
+            </div>
+          </a>
+          <div class="contact-link glass-card" id="contact-location">
+            <div class="contact-icon">📍</div>
+            <div>
+              <span class="contact-type">Location</span>
+              <span class="contact-val">Tirupur, Tamil Nadu</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-message glass-card reveal-item" style="--delay:0.2s">
+          <h3>Send a Message</h3>
+          <form class="contact-form" id="contact-form">
+            <div class="form-group">
+              <input type="text" id="form-name" placeholder="Your Name" required />
+              <label for="form-name">Your Name</label>
+            </div>
+            <div class="form-group">
+              <input type="email" id="form-email" placeholder="Your Email" required />
+              <label for="form-email">Your Email</label>
+            </div>
+            <div class="form-group">
+              <textarea id="form-msg" placeholder="Your Message" rows="4" required></textarea>
+              <label for="form-msg">Message</label>
+            </div>
+            <button type="submit" class="btn-primary" id="btn-send">Send Message ✦</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="declaration reveal-item">
+        <p>I hereby declare that the above information is true to the best of my knowledge.</p>
+        <div class="declaration-sig">— Deepalakshmi M</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ FOOTER ════════════════════════════════ -->
+  <footer id="footer">
+    <div class="footer-glow"></div>
+    <p>Crafted with ❤️ by <span>Deepalakshmi M</span> &copy; 2026</p>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/deepalakshmim" target="_blank">LinkedIn</a>
+      <a href="mailto:deepamuthu467@gmail.com">Email</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
